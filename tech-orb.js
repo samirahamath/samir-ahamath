@@ -217,7 +217,7 @@
     var w = container.offsetWidth;
     if (!w || w < 100) w = 550; // fallback
     // Radius should be ~47% of container width for proper spread
-    RADIUS = Math.floor(w * 0.47);
+    RADIUS = Math.floor(w * 0.40);
   }
 
   window.addEventListener('resize', function () {
