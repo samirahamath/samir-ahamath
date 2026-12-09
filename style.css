@@ -3299,3 +3299,11 @@ footer {
 @media (max-width:700px){.pc-grid{grid-template-columns:1fr}.pc-grid .pc-feat:first-child{grid-column:span 1}}
 .pc-grid .pc:last-child{grid-column:span 2}
 @media (max-width:700px){.pc-grid .pc:last-child{grid-column:span 1}}
+/* stack icons with hover names */
+.pc-stack{gap:10px}
+.pc-stack .pc-ico{position:relative;width:38px;height:38px;padding:7px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(128,0,255,.25);display:flex;align-items:center;justify-content:center;transition:transform .25s,border-color .25s}
+.pc-stack .pc-ico img{width:100%;height:100%;object-fit:contain}
+.pc-stack .pc-ico:hover{transform:translateY(-3px);border-color:#b36bff}
+.pc-stack .pc-ico::after{content:attr(data-name);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:1.1rem;font-family:'Fira Code',monospace;color:#fff;background:#1a1230;border:1px solid rgba(128,0,255,.5);padding:3px 9px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}
+.pc-stack .pc-ico:hover::after{opacity:1}
+.light-mode .pc-stack .pc-ico{background:rgba(0,0,0,.05)}
