@@ -3307,3 +3307,66 @@ footer {
 .pc-stack .pc-ico::after{content:attr(data-name);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:1.1rem;font-family:'Fira Code',monospace;color:#fff;background:#1a1230;border:1px solid rgba(128,0,255,.5);padding:3px 9px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}
 .pc-stack .pc-ico:hover::after{opacity:1}
 .light-mode .pc-stack .pc-ico{background:rgba(0,0,0,.05)}
+
+/* ===== v4: exp tags, footer, mobile ===== */
+.exp-tag{color:#e6d4ff!important;background:rgba(128,0,255,.18)!important;border-color:rgba(179,107,255,.45)!important;font-weight:500}
+.light-mode .exp-tag{color:#4b148f!important;background:rgba(128,0,255,.1)!important}
+.exp-bullets li{line-height:1.65}
+
+footer{height:auto!important;min-height:0!important;padding:0!important;background:none!important}
+.ft2{position:relative;width:100%;max-width:1200px;margin:0 auto;padding:60px 24px 28px;color:var(--color-white)}
+.ft2::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 15% 0%,rgba(128,0,255,.25),transparent 55%),radial-gradient(circle at 90% 30%,rgba(107,197,248,.12),transparent 50%)}
+.ft2-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:36px 40px;border-radius:24px;border:1px solid rgba(179,107,255,.35);background:linear-gradient(120deg,rgba(128,0,255,.25),rgba(20,12,40,.6));margin-bottom:56px}
+.ft2-kicker{font-family:'Fira Code',monospace;color:#b36bff;font-size:1.3rem;margin:0 0 8px}
+.ft2-cta h2{font-size:3.2rem;line-height:1.2;margin:0;font-weight:800}
+.ft2-cta h2 span{background:linear-gradient(90deg,#b36bff,#6bc5f8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ft2-btn{flex-shrink:0;padding:14px 26px;border-radius:999px;background:linear-gradient(90deg,#8000ff,#b36bff);color:#fff;text-decoration:none;font-weight:600;font-size:1.5rem;box-shadow:0 8px 24px rgba(128,0,255,.35);transition:transform .25s}
+.ft2-btn:hover{transform:translateY(-3px)}
+.ft2-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:40px}
+.ft2-photo{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid #8000ff;background:#1a1230;box-shadow:0 0 0 6px rgba(128,0,255,.12)}
+.ft2-brand h3{font-size:2.2rem;margin:14px 0 8px}
+.ft2-brand p{color:gray;font-size:1.4rem;line-height:1.7;margin:0 0 18px;max-width:360px}
+.ft2-brand .logos{display:flex;gap:12px;flex-wrap:wrap}
+.ft2-brand .logos a{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(179,107,255,.35);background:rgba(128,0,255,.08);transition:transform .25s,background .25s}
+.ft2-brand .logos a:hover{transform:translateY(-3px);background:rgba(128,0,255,.3)}
+.ft2-brand .logos svg{width:18px!important;height:18px!important;fill:var(--color-white);margin:0!important}
+.ft2-col{display:flex;flex-direction:column;gap:12px}
+.ft2-col h4{font-family:'Fira Code',monospace;font-size:1.4rem;color:#b36bff;margin:0 0 6px;letter-spacing:1px;text-transform:uppercase}
+.ft2-col a,.ft2-col span{color:gray;font-size:1.4rem;text-decoration:none;transition:color .2s;word-break:break-word}
+.ft2-col a:hover{color:var(--color-white)}
+.ft2-status{display:inline-flex;align-items:center;gap:8px;color:#4ade80!important;font-family:'Fira Code',monospace;font-size:1.25rem!important}
+.ft2-status i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80}
+.ft2-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:48px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);color:gray;font-size:1.25rem;font-family:'Fira Code',monospace}
+.light-mode .ft2-cta{background:linear-gradient(120deg,rgba(128,0,255,.12),rgba(255,255,255,.7))}
+
+/* mobile */
+html,body{overflow-x:hidden}
+@media (max-width:900px){
+  .ft2-grid{grid-template-columns:1fr 1fr}
+  .ft2-brand{grid-column:1/-1}
+  .ft2-cta{flex-direction:column;align-items:flex-start;padding:28px 24px}
+  .ft2-cta h2{font-size:2.6rem}
+}
+@media (max-width:600px){
+  .ft2{padding:40px 18px 24px}
+  .ft2-grid{grid-template-columns:1fr;gap:28px}
+  .ft2-bottom{flex-direction:column;text-align:center;align-items:center}
+  .ft2-cta h2{font-size:2.2rem}
+  .ft2-btn{width:100%;text-align:center}
+  .about-stats{gap:10px}
+  .about-stat{min-width:0;padding:12px}
+  .about-stat strong{font-size:2.1rem}
+  .about-lead{font-size:1.7rem!important}
+  .pc-window{margin:10px 10px 0}
+  .pc-visual,.pc-feat .pc-visual{height:180px}
+  .pc-body{padding:16px 16px 20px}
+  .pc-title{font-size:1.9rem}
+  .pc-desc{font-size:1.35rem}
+  .pc-grid{gap:18px;padding:10px 0}
+  .skills-cats{width:100%}
+  .skill-chips span{font-size:1.15rem;padding:5px 10px}
+  .tech-sphere-wrapper{max-width:320px;width:100%}
+  .exp-tags{gap:6px}
+  .exp-tag{font-size:1.05rem!important;padding:3px 10px!important}
+  .projects-section-div,.skills-section,.about-section,.experience-section{padding-left:16px!important;padding-right:16px!important;box-sizing:border-box}
+}
