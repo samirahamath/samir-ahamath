@@ -111,7 +111,7 @@ What are you doing here?! you sneaky developer...
       <div class="hey">Hey!</div>
       <div class="logo" tabindex="0" aria-label="sameer ahamath logo">
         <div class="logo-top">
-          <img src="src/png/nav-avatar.png" alt="animation-head" id="nav-avatar" />
+          <span class="nav-code">&lt;/&gt;</span>
         </div>
       </div>
       <div class="navbar-tabs" id="navbar-tabs">
@@ -300,12 +300,7 @@ What are you doing here?! you sneaky developer...
           </div>
 
           <div class="dp" data-aos="fade-up">
-            <div class="about-avatar-box">
-              <div class="connector-line"></div>
-              <div class="connector-dot"></div>
-              <img src="src/png/nav-avatar.png" alt="Samir" class="about-avatar-img" tabindex="0"
-                aria-label="image of samir" />
-            </div>
+            <div class="code-mark" aria-label="code symbol"><span class="cm-l">&lt;</span><span class="cm-s">/</span><span class="cm-r">&gt;</span></div>
           </div>
         </div>
       </div>
@@ -595,20 +590,20 @@ What are you doing here?! you sneaky developer...
     <div class="footer-background">
       <div class="footer-blob"></div>
     </div>
-    <div class="ft2">
-      <div class="ft2-cta">
-        <div>
-          <p class="ft2-kicker">Have a project in mind?</p>
-          <h2>Let's build something <span>great</span> together.</h2>
+    <div class="fx">
+      <div class="fx-stars"></div>
+      <div class="fx-marquee"><div>LET'S BUILD SOMETHING ✦ LET'S BUILD SOMETHING ✦ LET'S BUILD SOMETHING ✦ LET'S BUILD SOMETHING ✦&nbsp;</div><div aria-hidden="true">LET'S BUILD SOMETHING ✦ LET'S BUILD SOMETHING ✦ LET'S BUILD SOMETHING ✦ LET'S BUILD SOMETHING ✦&nbsp;</div></div>
+      <div class="fx-stage">
+        <div class="fx-orbit fx-o1"><span>PHP</span><span>React</span><span>Node</span></div>
+        <div class="fx-orbit fx-o2"><span>MySQL</span><span>AI</span><span>Laravel</span><span>Mongo</span></div>
+        <div class="fx-sun" id="fxSun">
+          <div class="fx-eye"><div class="fx-pupil"></div></div>
+          <div class="fx-eye"><div class="fx-pupil"></div></div>
+          <div class="fx-mouth"></div>
         </div>
-        <a class="ft2-btn" href="mailto:samir52790@gmail.com">Start a conversation →</a>
       </div>
-      <div class="ft2-grid">
-        <div class="ft2-brand">
-          <img src="src/png/footer-avatar.png" alt="Sameer Ahamath" class="ft2-photo" />
-          <h3>Sameer Ahamath</h3>
-          <p>Software Engineer · Founder of Zamzy · Co-Founder of Credifix. Building SaaS, automation and AI products from Chennai.</p>
-          <div class="logos">
+      <a class="fx-mail" href="mailto:samir52790@gmail.com">samir52790@gmail.com <span>↗</span></a>
+      <div class="logos">
             <a href="https://www.instagram.com/sameer_ahamath/" target="_blank" tabindex="0"
               aria-label="My instagram"><svg viewBox="0 0 448 512" class="SocialHandle">
                 <path
@@ -633,25 +628,7 @@ What are you doing here?! you sneaky developer...
                   d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64H448c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z" />
               </svg></a>
           </div>
-        </div>
-        <div class="ft2-col">
-          <h4>Navigate</h4>
-          <a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
-        </div>
-        <div class="ft2-col">
-          <h4>Products</h4>
-          <a href="https://automation.zamzy.in" target="_blank">Zamzy Automation</a><a href="https://aitrade.zamzy.in" target="_blank">AITrade</a><a href="https://stockmexa.com" target="_blank">StockMexa</a><a href="https://credifix.in" target="_blank">Credifix</a><a href="https://launchshop.in" target="_blank">LaunchShop</a>
-        </div>
-        <div class="ft2-col">
-          <h4>Contact</h4>
-          <a href="mailto:samir52790@gmail.com">samir52790@gmail.com</a><a href="tel:+918667702473">+91 86677 02473</a><span>Chennai, Tamil Nadu, India</span>
-          <span class="ft2-status"><i></i> Open to projects</span>
-        </div>
-      </div>
-      <div class="ft2-bottom">
-        <span>© 2026 Sameer Ahamath. Designed &amp; built by me.</span>
-        <span>"Learning, Living, and Leveling Up."</span>
-      </div>
+      <div class="fx-bottom"><span>&lt;/&gt; Sameer Ahamath © 2026</span><span>Learning, Living &amp; Leveling Up.</span></div>
     </div>
   </footer>
   <!-- footer ends here -->
@@ -717,6 +694,12 @@ What are you doing here?! you sneaky developer...
   </script> -->
   <script src="tech-orb.js"></script>
   <script src="project-tabs.js"></script>
+<script>
+(function(){var sun=document.getElementById('fxSun');if(!sun)return;var ps=sun.querySelectorAll('.fx-pupil');
+window.addEventListener('mousemove',function(e){var r=sun.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,a=Math.atan2(e.clientY-cy,e.clientX-cx),d=Math.min(9,Math.hypot(e.clientX-cx,e.clientY-cy)/40);
+ps.forEach(function(p){p.style.transform='translate('+Math.cos(a)*d+'px,'+Math.sin(a)*d+'px)'})});
+sun.addEventListener('click',function(){sun.classList.remove('fx-wink');void sun.offsetWidth;sun.classList.add('fx-wink')});})();
+</script>
 </body>
 
 </html>

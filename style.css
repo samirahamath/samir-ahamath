@@ -3370,3 +3370,47 @@ html,body{overflow-x:hidden}
   .exp-tag{font-size:1.05rem!important;padding:3px 10px!important}
   .projects-section-div,.skills-section,.about-section,.experience-section{padding-left:16px!important;padding-right:16px!important;box-sizing:border-box}
 }
+
+/* ===== v5: code mark + creative footer ===== */
+.code-mark{display:flex;align-items:center;justify-content:center;gap:.05em;font-family:'Fira Code',monospace;font-weight:700;font-size:clamp(9rem,16vw,17rem);line-height:1;width:min(380px,80vw);aspect-ratio:1;border-radius:32px;border:1px solid rgba(179,107,255,.35);background:radial-gradient(circle at 50% 40%,rgba(128,0,255,.25),rgba(20,12,40,.4) 70%);box-shadow:0 0 60px rgba(128,0,255,.25),inset 0 0 40px rgba(128,0,255,.15);user-select:none}
+.code-mark span{background:linear-gradient(180deg,#d9b8ff,#8000ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cm-s{background:linear-gradient(180deg,#9be7ff,#6bc5f8)!important;-webkit-background-clip:text!important;background-clip:text!important;animation:cmBlink 2.4s ease-in-out infinite}
+.cm-l{animation:cmL 3s ease-in-out infinite}.cm-r{animation:cmR 3s ease-in-out infinite}
+@keyframes cmL{50%{transform:translateX(-10px)}}@keyframes cmR{50%{transform:translateX(10px)}}@keyframes cmBlink{50%{opacity:.45;transform:rotate(8deg)}}
+
+.fx{position:relative;overflow:hidden;padding:30px 20px 26px;display:flex;flex-direction:column;align-items:center;gap:22px;color:var(--color-white);background:radial-gradient(ellipse at 50% 100%,rgba(128,0,255,.35),transparent 60%)}
+.fx-stars{position:absolute;inset:0;z-index:-1;background-image:radial-gradient(1.5px 1.5px at 10% 20%,#fff8,transparent),radial-gradient(1px 1px at 30% 70%,#fff6,transparent),radial-gradient(1.5px 1.5px at 55% 15%,#fff7,transparent),radial-gradient(1px 1px at 75% 55%,#fff6,transparent),radial-gradient(2px 2px at 90% 25%,#b36bff,transparent),radial-gradient(1px 1px at 20% 90%,#fff5,transparent),radial-gradient(1.5px 1.5px at 65% 85%,#6bc5f8,transparent);animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.45}}
+.fx-marquee{width:100vw;display:flex;overflow:hidden;white-space:nowrap;font-size:clamp(3rem,7vw,7rem);font-weight:900;letter-spacing:2px;-webkit-text-stroke:1.5px rgba(179,107,255,.6);color:transparent}
+.fx-marquee div{flex-shrink:0;animation:marq 22s linear infinite}
+@keyframes marq{to{transform:translateX(-100%)}}
+.fx-stage{position:relative;width:320px;height:320px;display:flex;align-items:center;justify-content:center}
+.fx-orbit{position:absolute;border:1px dashed rgba(179,107,255,.35);border-radius:50%;animation:spin 18s linear infinite}
+.fx-o1{width:230px;height:230px}.fx-o2{width:320px;height:320px;animation-duration:28s;animation-direction:reverse}
+.fx-orbit span{position:absolute;top:50%;left:50%;font-family:'Fira Code',monospace;font-size:1.15rem;padding:4px 10px;border-radius:999px;background:#1a1230;border:1px solid rgba(179,107,255,.5);white-space:nowrap}
+.fx-o1 span:nth-child(1){transform:translate(-50%,-50%) rotate(0deg) translateY(-115px) rotate(0deg)}
+.fx-o1 span:nth-child(2){transform:translate(-50%,-50%) rotate(120deg) translateY(-115px) rotate(-120deg)}
+.fx-o1 span:nth-child(3){transform:translate(-50%,-50%) rotate(240deg) translateY(-115px) rotate(-240deg)}
+.fx-o2 span:nth-child(1){transform:translate(-50%,-50%) rotate(45deg) translateY(-160px) rotate(-45deg)}
+.fx-o2 span:nth-child(2){transform:translate(-50%,-50%) rotate(135deg) translateY(-160px) rotate(-135deg)}
+.fx-o2 span:nth-child(3){transform:translate(-50%,-50%) rotate(225deg) translateY(-160px) rotate(-225deg)}
+.fx-o2 span:nth-child(4){transform:translate(-50%,-50%) rotate(315deg) translateY(-160px) rotate(-315deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fx-sun{position:relative;width:140px;height:140px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:22px;background:radial-gradient(circle at 35% 30%,#ffe08a,#ffb340 45%,#ff7a18 80%);box-shadow:0 0 40px #ffb34099,0 0 100px #ff7a1855;animation:glow 3s ease-in-out infinite}
+.fx-sun::before{content:"";position:absolute;inset:-26px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,190,80,.55) 0 6deg,transparent 6deg 20deg);-webkit-mask:radial-gradient(circle,transparent 60%,#000 61%,#000 72%,transparent 73%);mask:radial-gradient(circle,transparent 60%,#000 61%,#000 72%,transparent 73%);animation:spin 20s linear infinite;z-index:-1}
+@keyframes glow{50%{box-shadow:0 0 60px #ffb340cc,0 0 130px #ff7a1877}}
+.fx-eye{width:30px;height:34px;margin-top:-18px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08);animation:blink 5s infinite}
+.fx-pupil{width:14px;height:14px;border-radius:50%;background:#2a1a00;box-shadow:inset 3px -3px 0 #fff6;transition:transform .08s linear}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.fx-mouth{position:absolute;bottom:34px;width:36px;height:16px;border-radius:0 0 36px 36px;background:#7a2b00}
+.fx-wink .fx-eye:first-child{animation:wink .5s}
+@keyframes wink{50%{transform:scaleY(.1)}}
+.fx-mail{font-size:clamp(1.8rem,4vw,3rem);font-weight:700;color:var(--color-white);text-decoration:none;border-bottom:2px solid #8000ff;padding-bottom:4px;transition:color .25s}
+.fx-mail span{display:inline-block;transition:transform .25s}.fx-mail:hover{color:#b36bff}.fx-mail:hover span{transform:translate(5px,-5px)}
+.fx .logos{display:flex;gap:14px}
+.fx .logos a{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(179,107,255,.45);background:rgba(128,0,255,.1);transition:transform .3s,background .3s}
+.fx .logos a:hover{transform:translateY(-5px) rotate(-8deg);background:#8000ff}
+.fx .logos svg{width:19px!important;height:19px!important;fill:var(--color-white);margin:0!important}
+.fx-bottom{width:100%;max-width:1100px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);color:gray;font-family:'Fira Code',monospace;font-size:1.2rem}
+@media (max-width:600px){.fx-stage{transform:scale(.8);margin:-30px 0}.fx-bottom{flex-direction:column;align-items:center;text-align:center}}
+.nav-code{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;font-family:'Fira Code',monospace;font-weight:700;font-size:2rem;color:#fff;background:linear-gradient(135deg,#8000ff,#6bc5f8);box-shadow:0 0 18px rgba(128,0,255,.5)}
