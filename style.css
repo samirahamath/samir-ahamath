@@ -3428,3 +3428,12 @@ html,body{overflow-x:hidden}
 .fx-cursor{color:#b36bff;animation:cur 1s steps(1) infinite}
 @keyframes cur{50%{opacity:0}}
 @media (max-width:600px){.fx-term-body{font-size:1.2rem;padding:16px}}
+/* v7 bigger terminal */
+.fx{padding-top:70px;gap:28px}
+.fx-term{width:min(900px,94vw);border-radius:18px;border:1px solid rgba(179,107,255,.3);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.03),0 0 60px rgba(128,0,255,.18)}
+.fx-term-bar{padding:14px 18px}
+.fx-term-bar i{width:13px;height:13px}
+.fx-term-bar span{font-size:1.35rem}
+.fx-term-body{padding:32px 36px 38px;font-size:2rem;line-height:2;min-height:220px}
+.fx-term-body b{margin-right:12px}
+@media (max-width:600px){.fx{padding-top:40px}.fx-term-body{font-size:1.35rem;padding:20px;min-height:170px}}
