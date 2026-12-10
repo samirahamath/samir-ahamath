@@ -3442,3 +3442,28 @@ html,body{overflow-x:hidden}
 .footer-foreground{position:static!important;height:auto!important;backdrop-filter:none!important;display:block!important}
 .projects-section-container{padding-bottom:40px!important}
 .fx{padding-top:40px}
+/* v9 about + experience animations */
+.info-dp-section{display:block!important}
+.about-info{max-width:900px!important;width:100%!important;margin:0 auto}
+.about-info p{margin:0 0 18px!important;font-size:1.6rem;line-height:1.85}
+.about-label{display:block;font-family:'Fira Code',monospace;font-size:1.25rem;color:#b36bff;margin-bottom:6px;letter-spacing:.5px}
+@media (max-width:600px){.about-info p{font-size:1.4rem}}
+
+.exp-timeline::before{background:linear-gradient(180deg,#8000ff,#6bc5f8,#8000ff)!important;background-size:100% 200%!important;animation:expLine 4s linear infinite}
+@keyframes expLine{to{background-position:0 200%}}
+.exp-card-dot{animation:expPulse 2s ease-out infinite}
+@keyframes expPulse{0%{box-shadow:0 0 0 0 rgba(128,0,255,.6)}100%{box-shadow:0 0 0 14px rgba(128,0,255,0)}}
+.exp-card-inner{position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s,border-color .35s}
+.exp-card-inner::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(179,107,255,.12),transparent);transform:skewX(-20deg);transition:left .7s}
+.exp-card-inner:hover::before{left:120%}
+.exp-card-inner:hover{transform:translateX(8px);box-shadow:0 14px 34px rgba(128,0,255,.2);border-color:rgba(179,107,255,.6)}
+.exp-card.aos-animate .exp-bullets li{animation:expIn .5s both}
+.exp-card.aos-animate .exp-bullets li:nth-child(2){animation-delay:.1s}
+.exp-card.aos-animate .exp-bullets li:nth-child(3){animation-delay:.2s}
+.exp-card.aos-animate .exp-bullets li:nth-child(4){animation-delay:.3s}
+.exp-card.aos-animate .exp-bullets li:nth-child(5){animation-delay:.4s}
+@keyframes expIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.exp-card.aos-animate .exp-tag{animation:tagPop .4s both}
+.exp-card.aos-animate .exp-tag:nth-child(n){animation-delay:.5s}
+@keyframes tagPop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.exp-tag{transition:transform .2s}.exp-tag:hover{transform:translateY(-3px)}
