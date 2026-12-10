@@ -593,13 +593,12 @@ What are you doing here?! you sneaky developer...
     <div class="fx">
       <div class="fx-stars"></div>
       <div class="fx-marquee"><div>LET'S BUILD SOMETHING ✦ LET'S BUILD SOMETHING ✦ LET'S BUILD SOMETHING ✦ LET'S BUILD SOMETHING ✦&nbsp;</div><div aria-hidden="true">LET'S BUILD SOMETHING ✦ LET'S BUILD SOMETHING ✦ LET'S BUILD SOMETHING ✦ LET'S BUILD SOMETHING ✦&nbsp;</div></div>
-      <div class="fx-stage">
-        <div class="fx-orbit fx-o1"><span>PHP</span><span>React</span><span>Node</span></div>
-        <div class="fx-orbit fx-o2"><span>MySQL</span><span>AI</span><span>Laravel</span><span>Mongo</span></div>
-        <div class="fx-sun" id="fxSun">
-          <div class="fx-eye"><div class="fx-pupil"></div></div>
-          <div class="fx-eye"><div class="fx-pupil"></div></div>
-          <div class="fx-mouth"></div>
+      <div class="fx-term">
+        <div class="fx-term-bar"><i></i><i></i><i></i><span>sameer@zamzy: ~</span></div>
+        <div class="fx-term-body">
+          <p><b>$</b> whoami</p>
+          <p class="fx-out">Sameer Ahamath — Software Engineer · Founder, Zamzy</p>
+          <p><b>$</b> <span id="fxType"></span><span class="fx-cursor">▋</span></p>
         </div>
       </div>
       <a class="fx-mail" href="mailto:samir52790@gmail.com">samir52790@gmail.com <span>↗</span></a>
@@ -695,10 +694,10 @@ What are you doing here?! you sneaky developer...
   <script src="tech-orb.js"></script>
   <script src="project-tabs.js"></script>
 <script>
-(function(){var sun=document.getElementById('fxSun');if(!sun)return;var ps=sun.querySelectorAll('.fx-pupil');
-window.addEventListener('mousemove',function(e){var r=sun.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,a=Math.atan2(e.clientY-cy,e.clientX-cx),d=Math.min(9,Math.hypot(e.clientX-cx,e.clientY-cy)/40);
-ps.forEach(function(p){p.style.transform='translate('+Math.cos(a)*d+'px,'+Math.sin(a)*d+'px)'})});
-sun.addEventListener('click',function(){sun.classList.remove('fx-wink');void sun.offsetWidth;sun.classList.add('fx-wink')});})();
+(function(){var el=document.getElementById('fxType');if(!el)return;
+var lines=['echo "Got an idea? Let\'s build it."','open https://zamzy.in','mail samir52790@gmail.com','git push origin your-dream-project'],li=0,ci=0,del=false;
+function tick(){var t=lines[li];if(!del){ci++;el.textContent=t.slice(0,ci);if(ci===t.length){del=true;return setTimeout(tick,1600)}}else{ci--;el.textContent=t.slice(0,ci);if(ci===0){del=false;li=(li+1)%lines.length}}setTimeout(tick,del?25:65)}
+tick();})();
 </script>
 </body>
 
