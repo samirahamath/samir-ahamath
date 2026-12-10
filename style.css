@@ -3437,3 +3437,8 @@ html,body{overflow-x:hidden}
 .fx-term-body{padding:32px 36px 38px;font-size:2rem;line-height:2;min-height:220px}
 .fx-term-body b{margin-right:12px}
 @media (max-width:600px){.fx{padding-top:40px}.fx-term-body{font-size:1.35rem;padding:20px;min-height:170px}}
+/* v8 remove footer empty space */
+.footer-background{display:none!important}
+.footer-foreground{position:static!important;height:auto!important;backdrop-filter:none!important;display:block!important}
+.projects-section-container{padding-bottom:40px!important}
+.fx{padding-top:40px}
