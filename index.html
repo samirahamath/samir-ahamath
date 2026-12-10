@@ -291,7 +291,7 @@ What are you doing here?! you sneaky developer...
                 </svg>
               </div>
 
-              <div class="text">Resume</div>
+              <div class="text">Download Resume</div>
             </button>
           </div>
 
@@ -633,9 +633,10 @@ What are you doing here?! you sneaky developer...
 
   <script>
     function openURL() {
-      var url = "sameer-resume.pdf";
-
-      window.open(url, "_blank");
+      var a = document.createElement("a");
+      a.href = "Sameer_Ahamath_Resume.pdf";
+      a.download = "Sameer_Ahamath_Resume.pdf";
+      document.body.appendChild(a); a.click(); a.remove();
     }
   </script>
 
