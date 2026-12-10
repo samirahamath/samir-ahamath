@@ -3467,3 +3467,46 @@ html,body{overflow-x:hidden}
 .exp-card.aos-animate .exp-tag:nth-child(n){animation-delay:.5s}
 @keyframes tagPop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
 .exp-tag{transition:transform .2s}.exp-tag:hover{transform:translateY(-3px)}
+/* ===== v10: light theme polish ===== */
+.light-mode{--color-dark-mode:#f4f1fa;--tech-stack-box-first-color:#ffffff;--tech-stack-box-border-color:#e3dcf0}
+.light-mode body,body.light-mode{background:#f4f1fa}
+.light-mode .hl,.light-mode .about-label,.light-mode .pc-tag,.light-mode .pc-arrow,.light-mode .skill-cat h3{color:#6a00d6!important}
+.light-mode .about-info p{color:#3a3450}
+.light-mode .about-lead{color:#14101f!important}
+/* experience */
+.light-mode .exp-card-inner{background:#fff;border-color:#e3dcf0;box-shadow:0 6px 20px rgba(80,40,140,.08)}
+.light-mode .exp-card-inner:hover{box-shadow:0 14px 34px rgba(106,0,214,.15);border-color:#b892ff}
+.light-mode .exp-role{color:#14101f}
+.light-mode .exp-company{color:#5b5470}
+.light-mode .exp-date{color:#6a00d6}
+.light-mode .exp-bullets li{color:#3a3450}
+.light-mode .exp-tag{color:#4b148f!important;background:#f1e8ff!important;border-color:#d8c3ff!important}
+/* skills */
+.light-mode .skill-chips span{background:#fff;border-color:#d8c3ff;color:#2a2340}
+.light-mode .sphere-icon{background:#fff;border-color:#e3dcf0;box-shadow:0 4px 12px rgba(80,40,140,.1)}
+.light-mode .tech-sphere-container::before{border-color:rgba(106,0,214,.2)}
+/* projects */
+.light-mode .pc{background:#fff;border-color:#e3dcf0;box-shadow:0 8px 24px rgba(80,40,140,.08)}
+.light-mode .pc:hover{border-color:#b892ff;box-shadow:0 18px 40px rgba(106,0,214,.18)}
+.light-mode .pc-window{background:#f6f3fb;border-color:#e3dcf0}
+.light-mode .pc-bar{background:#ece6f7}
+.light-mode .pc-bar span{background:#fff;color:#5b5470}
+.light-mode .pc-title{color:#14101f}
+.light-mode .pc-desc{color:#5b5470}
+.light-mode .pc-num{color:#6a00d6}
+.light-mode .pc-tag{border-color:#d8c3ff;background:#f6f0ff}
+.light-mode .pc-stack .pc-ico{background:#f6f3fb;border-color:#e3dcf0}
+.light-mode .pc-stack .pc-ico::after{background:#14101f;color:#fff;border-color:#14101f}
+.light-mode .pc-stack .pc-ico img[src*="ffffff"]{filter:invert(1)}
+/* nav + about code */
+.light-mode .nav-code{color:#14101f}
+/* footer */
+.light-mode .fx{background:radial-gradient(ellipse at 50% 100%,rgba(106,0,214,.15),transparent 60%)}
+.light-mode .fx-stars{display:none}
+.light-mode .fx-term{border-color:#d8c3ff;box-shadow:0 24px 60px rgba(80,40,140,.25)}
+.light-mode .fx .logos a{background:#fff;border-color:#d8c3ff}
+.light-mode .fx .logos svg{fill:#4b148f}
+.light-mode .fx .logos a:hover{background:#6a00d6}
+.light-mode .fx .logos a:hover svg{fill:#fff}
+.light-mode .fx-bottom{color:#5b5470;border-color:#e3dcf0}
+.light-mode ::-webkit-scrollbar-track{background:#ece6f7}
