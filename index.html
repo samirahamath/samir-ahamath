@@ -304,14 +304,7 @@ What are you doing here?! you sneaky developer...
               <div class="text">Download Resume</div>
             </button>
           </div>
-          <div class="scene3d" data-aos="fade-left">
-            <canvas></canvas>
-            <div class="h3d-btns">
-              <button class="h3d-btn" data-m="chip">Chip</button>
-              <button class="h3d-btn" data-m="phone">Mobile App</button>
-              <button class="h3d-btn" data-m="rocket">Launch</button>
-            </div>
-          </div>
+          <div class="scene3d about-core" id="aboutCore" data-aos="fade-left"><canvas></canvas><p class="h3d-hint">4D tesseract · drag to spin</p></div>
 
           
         </div>
@@ -606,6 +599,7 @@ What are you doing here?! you sneaky developer...
     <div class="fx">
       <div class="fx-bh" data-glb="src/3d/blackhole.glb"><canvas></canvas></div>
       <div class="fx-stars"></div>
+      <div class="foot-globe" id="footGlobe"><canvas></canvas></div>
       <div class="fx-3d">
         <div class="fx-term">
         <div class="fx-term-bar"><i></i><i></i><i></i><span>sameer@zamzy: ~</span></div>
@@ -717,6 +711,7 @@ tick();})();
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module" src="tech3d.js"></script>
 <script type="module" src="hero-core.js"></script>
+<script type="module" src="scenes2.js"></script>
 </body>
 
 </html>
