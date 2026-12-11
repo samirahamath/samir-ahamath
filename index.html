@@ -244,10 +244,10 @@ What are you doing here?! you sneaky developer...
     </div>
 
     <section class="stats-strip" aria-label="Quick numbers">
-      <div class="stat" data-aos="fade-up"><strong data-count="10" data-suffix="+">0</strong><span>projects shipped</span></div>
-      <div class="stat" data-aos="fade-up" data-aos-delay="100"><strong data-count="5">0</strong><span>live products</span></div>
+      <div class="stat" data-aos="fade-up"><strong data-count="75" data-suffix="+">0</strong><span>projects shipped</span></div>
+      <div class="stat" data-aos="fade-up" data-aos-delay="100"><strong data-count="25" data-suffix="+">0</strong><span>live products</span></div>
       <div class="stat" data-aos="fade-up" data-aos-delay="200"><strong data-count="2">0</strong><span>companies founded</span></div>
-      <div class="stat" data-aos="fade-up" data-aos-delay="300"><strong data-count="50" data-suffix="+">0</strong><span>technologies</span></div>
+      <div class="stat" data-aos="fade-up" data-aos-delay="300"><strong data-count="60" data-suffix="+">0</strong><span>technologies</span></div>
     </section>
 
     <section class="about-section-container" id="about" data-aos="fade-up">
@@ -355,9 +355,28 @@ What are you doing here?! you sneaky developer...
       </div>
       <div class="edu-wrap">
         <div class="edu-list">
-          <div class="edu-card" data-aos="fade-up"><span class="edu-year">2025 – 2027</span><h3>M.Sc. Information Technology <em>(Pursuing)</em></h3><p>Bharathidasan University · Distance Education</p></div>
-          <div class="edu-card" data-aos="fade-up" data-aos-delay="100"><span class="edu-year">2022 – 2025</span><h3>B.Sc. Information Technology</h3><p>Jamal Mohamed College, Trichy</p></div>
-          <div class="edu-card" data-aos="fade-up" data-aos-delay="200"><span class="edu-year">2022</span><h3>Higher Secondary Education</h3><p>Sathappa Govt. Hr. Sec. School, Nerkuppai</p></div>
+          <div class="edu-card" data-aos="fade-up">
+            <span class="edu-year">2025 – 2027 · Pursuing</span>
+            <h3>M.Sc. Information Technology</h3>
+            <p>Bharathidasan University · Distance Education</p>
+            <ul class="edu-points">
+              <li>Studying alongside running Zamzy and Credifix, applying coursework directly to live products.</li>
+              <li>Focus areas: advanced software engineering, cloud and distributed systems, data management and AI applications.</li>
+            </ul>
+            <div class="edu-tags"><span>Software Engineering</span><span>Cloud</span><span>Advanced DBMS</span><span>AI / ML</span></div>
+          </div>
+          <div class="edu-card" data-aos="fade-up" data-aos-delay="100">
+            <span class="edu-year">2022 – 2025</span>
+            <h3>B.Sc. Information Technology</h3>
+            <p>Jamal Mohamed College, Trichy</p>
+            <ul class="edu-points">
+              <li>Built a strong base in programming, data structures, databases, operating systems, networking and web development.</li>
+              <li>Head, Web Developer for the VARIT 2K25 symposium — led a 6-member team and shipped a registration platform for 1,000+ participants.</li>
+              <li>Interned at NIT Trichy (2024), building Aid Vision with React and TensorFlow.js.</li>
+              <li>Started freelancing and building real client projects during college.</li>
+            </ul>
+            <div class="edu-tags"><span>C / C++</span><span>Java</span><span>Python</span><span>DBMS</span><span>Data Structures</span><span>Networking</span><span>Web Development</span></div>
+          </div>
         </div>
         <div class="scene3d edu3d" data-start="cap" data-cam="7.5" data-aos="fade-left"><canvas></canvas></div>
       </div>
@@ -449,14 +468,6 @@ What are you doing here?! you sneaky developer...
           <p class="sectionHeadingP"></p>
         </div>
         <div class="scene3d proj3d" data-start="dashboard" data-cam="8"><canvas></canvas></div>
-        <div class="pf-bar" role="tablist">
-          <button class="pf-btn active" data-f="all">All</button>
-          <button class="pf-btn" data-f="saas">SaaS</button>
-          <button class="pf-btn" data-f="ai">AI</button>
-          <button class="pf-btn" data-f="fintech">Fintech</button>
-          <button class="pf-btn" data-f="ecommerce">E-commerce</button>
-          <button class="pf-btn" data-f="web">Websites</button>
-        </div>
         <div class="pc-grid">
           <a class="pc pc-feat" data-cat="saas" href="https://rightally.io" target="_blank" rel="noopener" data-aos="fade-up">
             <div class="pc-window">
@@ -593,8 +604,8 @@ What are you doing here?! you sneaky developer...
       </div>
       <div class="gh-card" data-aos="fade-up">
         <div class="gh-top"><span>@samirahamath · contributions in the last year</span><a href="https://github.com/samirahamath" target="_blank" rel="noopener">View profile ↗</a></div>
-        <div class="gh-chart"><img src="https://ghchart.rshah.org/ff3c00/samirahamath" alt="GitHub contribution chart of samirahamath" loading="lazy" /></div>
-        <div class="gh-repos" id="ghRepos"></div>
+        <div class="gh-chart" id="ghChart"><img src="https://ghchart.rshah.org/ff3c00/samirahamath" alt="GitHub contribution chart of samirahamath" loading="lazy" /></div>
+        <div class="gh-legend"><span id="ghTotal"></span><span class="gh-scale">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</span></div>
       </div>
     </section>
 
@@ -606,7 +617,7 @@ What are you doing here?! you sneaky developer...
       <div class="contact-wrap">
         <div class="contact-side" data-aos="fade-right">
           <h3>Have a project or role in mind?</h3>
-          <p>Tell me what you're building — I'll reply by email.</p>
+          <p>Fill this in and press send — it opens Gmail with your message ready to go.</p>
           <div class="scene3d contact3d" data-start="plane" data-cam="7"><canvas></canvas></div>
         </div>
         <form class="contact-form" id="contactForm" data-aos="fade-left" novalidate>
@@ -617,7 +628,7 @@ What are you doing here?! you sneaky developer...
           <label>Subject<input name="_subject" maxlength="120" placeholder="Project, job, collaboration…" /></label>
           <label>Message<textarea name="message" rows="5" required maxlength="3000"></textarea></label>
           <input type="text" name="_honey" class="cf-honey" tabindex="-1" autocomplete="off" />
-          <button type="submit" class="cf-send">Send message <span>→</span></button>
+          <button type="submit" class="cf-send">Send via Gmail <span>→</span></button>
           <p class="cf-status" role="status"></p>
         </form>
       </div>

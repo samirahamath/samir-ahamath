@@ -3702,3 +3702,19 @@ html{accent-color:#ff3c00}
   .contact-side h3{font-size:2.3rem}
   .edu-section,.gh-section,.contact-section{padding:40px 16px}
 }
+/* v18 */
+.edu-points{margin:10px 0 0;padding-left:18px}
+.edu-points li{color:#b8aca8;font-size:1.4rem;line-height:1.65;margin:3px 0}
+.light-mode .edu-points li{color:#4a4458}
+.edu-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.edu-tags span{font-family:'Fira Code',monospace;font-size:1.15rem;padding:4px 10px;border-radius:6px;background:rgba(255,60,0,.1);border:1px solid rgba(255,60,0,.3);color:#ffb08f}
+.light-mode .edu-tags span{color:#9a2200;background:#fff0ea}
+.gh-chart{padding:16px 16px 12px}
+.gh-months{display:grid;grid-template-columns:repeat(53,1fr);gap:3px;min-width:720px;font-family:'Fira Code',monospace;font-size:1.05rem;color:gray;margin-bottom:6px}
+.gh-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);grid-auto-columns:1fr;gap:3px;min-width:720px}
+.gh-grid i,.gh-scale i{display:block;aspect-ratio:1;border-radius:3px}
+.gh-grid .gh-empty{visibility:hidden}
+.l0{background:#1f1714}.l1{background:#5a1a06}.l2{background:#a32a00}.l3{background:#e63600}.l4{background:#ff6a33;box-shadow:0 0 6px rgba(255,106,51,.6)}
+.light-mode .l0{background:#f1e6e1}
+.gh-legend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px;font-family:'Fira Code',monospace;font-size:1.2rem;color:gray}
+.gh-scale{display:flex;align-items:center;gap:4px}.gh-scale i{width:12px}

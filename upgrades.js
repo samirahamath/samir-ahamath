@@ -9,17 +9,7 @@
   }), { threshold: 0.6 });
   counters.forEach(c => io.observe(c));
 
-  /* ---------- project filters ---------- */
   const cards = [...document.querySelectorAll('.pc-grid .pc')];
-  document.querySelectorAll('.pf-btn').forEach(btn => btn.addEventListener('click', () => {
-    document.querySelectorAll('.pf-btn').forEach(b => b.classList.toggle('active', b === btn));
-    const f = btn.dataset.f;
-    cards.forEach(c => {
-      const show = f === 'all' || (c.dataset.cat || '').split(' ').includes(f);
-      c.classList.toggle('pc-hide', !show);
-    });
-    document.querySelector('.pc-grid').classList.toggle('filtered', f !== 'all');
-  }));
 
   /* ---------- project case-study modal ---------- */
   const CASE = {
@@ -140,38 +130,44 @@
     modal.classList.add('open'); document.body.style.overflow = 'hidden';
   }));
 
-  /* ---------- GitHub repos ---------- */
-  const repoBox = document.getElementById('ghRepos');
-  if (repoBox) {
-    const ro = new IntersectionObserver(async es => {
-      if (!es[0].isIntersecting) return; ro.disconnect();
+  /* ---------- GitHub contribution chart (real data, themed) ---------- */
+  const chart = document.getElementById('ghChart');
+  if (chart) {
+    const co = new IntersectionObserver(async es => {
+      if (!es[0].isIntersecting) return; co.disconnect();
       try {
-        const r = await fetch('https://api.github.com/users/samirahamath/repos?sort=updated&per_page=12');
-        const list = (await r.json()).filter(x => !x.fork).slice(0, 6);
-        repoBox.innerHTML = list.map(x => `<a class="gh-repo" href="${x.html_url}" target="_blank" rel="noopener"><b>${x.name}</b><p>${(x.description || 'No description').replace(/</g, '&lt;')}</p><span>${x.language ? '● ' + x.language : ''}${x.stargazers_count ? ' · ★ ' + x.stargazers_count : ''}</span></a>`).join('');
-      } catch (e) { repoBox.remove(); }
+        const r = await fetch('https://github-contributions-api.jogruber.de/v4/samirahamath?y=last');
+        const d = await r.json(); const days = d.contributions || [];
+        if (!days.length) return;
+        const total = d.total ? Object.values(d.total).reduce((a, b) => a + b, 0) : days.reduce((a, x) => a + x.count, 0);
+        const first = new Date(days[0].date).getDay();
+        let cells = '';
+        for (let i = 0; i < first; i++) cells += '<i class="gh-empty"></i>';
+        days.forEach(x => { cells += `<i class="l${x.level}" title="${x.count} contribution${x.count === 1 ? '' : 's'} on ${x.date}"></i>`; });
+        const months = []; let last = -1;
+        days.forEach((x, k) => { const m = new Date(x.date).getMonth(); if (m !== last && new Date(x.date).getDate() <= 7) { months.push(`<span style="grid-column:${Math.floor((k + first) / 7) + 1}">${new Date(x.date).toLocaleString('en', { month: 'short' })}</span>`); last = m; } });
+        chart.innerHTML = `<div class="gh-months">${months.join('')}</div><div class="gh-grid">${cells}</div>`;
+        const t = document.getElementById('ghTotal'); if (t) t.textContent = `${total} contributions in the last year`;
+      } catch (e) { /* keep the image fallback */ }
     });
-    ro.observe(repoBox);
+    co.observe(chart);
   }
 
-  /* ---------- contact form (FormSubmit) ---------- */
+  /* ---------- contact form → opens Gmail compose ---------- */
   const form = document.getElementById('contactForm');
-  if (form) form.addEventListener('submit', async e => {
+  if (form) form.addEventListener('submit', e => {
     e.preventDefault();
-    const st = form.querySelector('.cf-status'), btn = form.querySelector('.cf-send');
-    const fd = new FormData(form);
+    const st = form.querySelector('.cf-status'), fd = new FormData(form);
     if (fd.get('_honey')) return;
-    if (!fd.get('name') || !/^\S+@\S+\.\S+$/.test(fd.get('email') || '') || !fd.get('message')) { st.textContent = 'Please fill in your name, a valid email and a message.'; st.className = 'cf-status err'; return; }
-    btn.disabled = true; st.textContent = 'Sending…'; st.className = 'cf-status';
-    const data = Object.fromEntries(fd); delete data._honey;
-    data._subject = data._subject || 'New message from your portfolio'; data._template = 'table'; data._captcha = 'false';
-    try {
-      const r = await fetch('https://formsubmit.co/ajax/samir52790@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-      if (!r.ok) throw 0;
-      form.reset(); st.textContent = 'Thanks! Your message was sent — I\'ll reply by email.'; st.className = 'cf-status ok';
-    } catch (err) {
-      st.innerHTML = 'Couldn\'t send right now. Please email <a href="mailto:samir52790@gmail.com">samir52790@gmail.com</a>.'; st.className = 'cf-status err';
-    }
-    btn.disabled = false;
+    const name = (fd.get('name') || '').trim(), email = (fd.get('email') || '').trim(), msg = (fd.get('message') || '').trim();
+    if (!name || !/^\S+@\S+\.\S+$/.test(email) || !msg) { st.textContent = 'Please fill in your name, a valid email and a message.'; st.className = 'cf-status err'; return; }
+    const subject = (fd.get('_subject') || '').trim() || `Portfolio enquiry from ${name}`;
+    const body = `Hi Sameer,\n\n${msg}\n\n— ${name}\n${email}`;
+    const to = 'samir52790@gmail.com';
+    const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const w = window.open(gmail, '_blank', 'noopener');
+    if (!w) location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    st.innerHTML = 'Gmail opened in a new tab — just press <b>Send</b> there. Not using Gmail? <a href="mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body) + '">Open your email app</a>.';
+    st.className = 'cf-status ok';
   });
 })();
