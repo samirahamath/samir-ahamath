@@ -1,7 +1,4 @@
 import * as THREE from 'three';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 const RED = 0xff3c00, GOLD = 0xffb347, ORANGE = 0xff7a45;
 
@@ -11,17 +8,14 @@ function setup(wrap, camZ, bloomStrength) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100); camera.position.set(0, 0, camZ);
-  const composer = new EffectComposer(renderer);
-  composer.addPass(new RenderPass(scene, camera));
-  composer.addPass(new UnrealBloomPass(new THREE.Vector2(512, 512), bloomStrength, 0.5, 0.3));
-  function resize() { const w = wrap.clientWidth, h = canvas.clientHeight || w; renderer.setSize(w, h, false); composer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  function resize() { const w = wrap.clientWidth, h = canvas.clientHeight || w; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
   addEventListener('resize', resize); resize();
   let vis = true; new IntersectionObserver(e => vis = e[0].isIntersecting).observe(wrap);
   let drag = false, lx = 0, boost = 0;
   canvas.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; });
   addEventListener('pointerup', () => drag = false);
   addEventListener('pointermove', e => { if (drag) { boost += (e.clientX - lx) * 0.003; lx = e.clientX; } });
-  return { scene, camera, run(fn) { const c = new THREE.Clock(); (function loop() { requestAnimationFrame(loop); if (!vis) return; boost *= 0.94; fn(c.getElapsedTime(), boost); composer.render(); })(); } };
+  return { scene, camera, run(fn) { const c = new THREE.Clock(); (function loop() { requestAnimationFrame(loop); if (!vis) return; boost *= 0.94; fn(c.getElapsedTime(), boost); renderer.render(scene, camera); })(); } };
 }
 
 /* ---------- About: rotating 4D tesseract ---------- */

@@ -1,7 +1,4 @@
 import * as THREE from 'three';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 const wrap = document.getElementById('hero3d');
 if (wrap) init();
@@ -26,7 +23,7 @@ function init() {
       p+=normal*n*0.18; vN=n; vNorm=normalMatrix*normal; gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
     fragmentShader: `varying float vN; varying vec3 vNorm;
       void main(){ float f=pow(1.-abs(dot(normalize(vNorm),vec3(0,0,1))),2.);
-      vec3 c=mix(vec3(1.,.24,0.),vec3(1.,.7,.28),vN*.5+.5); gl_FragColor=vec4(c*(.18+f*1.1),1.);}`
+      vec3 c=mix(vec3(1.,.24,0.),vec3(1.,.7,.28),vN*.5+.5); gl_FragColor=vec4(c*(.3+f*1.4),1.);}`
   });
   const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.05, 24), coreMat); root.add(core);
   const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(1.45, 1), new THREE.MeshBasicMaterial({ color: RED, wireframe: true, transparent: true, opacity: 0.35 }));
@@ -78,14 +75,10 @@ function init() {
     scene.add(s); return s;
   });
 
-  const composer = new EffectComposer(renderer);
-  composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.55, 0.5, 0.35);
-  composer.addPass(bloom);
 
   function resize() {
     const w = wrap.clientWidth, h = canvas.clientHeight || w;
-    renderer.setSize(w, h, false); composer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
   }
   addEventListener('resize', resize); resize();
 
@@ -111,6 +104,6 @@ function init() {
     spinBoost *= 0.94; root.rotation.y += spinBoost * 0.1 + 0.002;
     root.rotation.x += ((mouse.y * 0.5) - root.rotation.x) * 0.05;
     root.rotation.z += ((-mouse.x * 0.3) - root.rotation.z) * 0.05;
-    composer.render();
+    renderer.render(scene, camera);
   })();
 }
