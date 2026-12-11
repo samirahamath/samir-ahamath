@@ -188,6 +188,28 @@ function init(wrap) {
       });
       g.rotation.x = -0.15; return g;
     },
+    cap() {
+      const g = new THREE.Group();
+      const board = new THREE.Mesh(new THREE.BoxGeometry(3, 0.12, 3), dark); board.rotation.y = Math.PI / 4; board.position.y = 0.55; g.add(board);
+      const trim = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(3.02, 0.14, 3.02)), new THREE.LineBasicMaterial({ color: RED })); trim.rotation.y = Math.PI / 4; trim.position.y = 0.55; g.add(trim);
+      const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.05, 0.9, 40, 1, true), dark); crown.position.y = 0.05; g.add(crown);
+      const band = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.05, 12, 60), red); band.rotation.x = Math.PI / 2; band.position.y = -0.38; g.add(band);
+      const button = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.08, 20), red); button.position.y = 0.65; g.add(button);
+      const cord = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0.66, 0), new THREE.Vector3(0.9, 0.62, 0.9), new THREE.Vector3(1.45, 0.4, 1.45), new THREE.Vector3(1.5, -0.3, 1.5)]), 30, 0.025, 6), new THREE.MeshBasicMaterial({ color: 0xffb347 })); g.add(cord);
+      const tassel = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.45, 16), new THREE.MeshBasicMaterial({ color: 0xffb347 })); tassel.position.set(1.5, -0.5, 1.5); tassel.userData.swing = true; g.add(tassel);
+      g.rotation.x = 0.25; return g;
+    },
+    plane() {
+      const g = new THREE.Group();
+      const shape = new THREE.BufferGeometry();
+      const v = new Float32Array([0,0,1.6, -1.3,0,-1, 0,0.05,-0.6,  0,0,1.6, 0,0.05,-0.6, 1.3,0,-1,  0,0,1.6, 0,0.05,-0.6, 0,-0.5,-0.8]);
+      shape.setAttribute('position', new THREE.BufferAttribute(v, 3)); shape.computeVertexNormals();
+      const paper = new THREE.Mesh(shape, new THREE.MeshStandardMaterial({ color: 0xf2ece9, side: THREE.DoubleSide, roughness: 0.6 }));
+      const edges = new THREE.LineSegments(new THREE.EdgesGeometry(shape), new THREE.LineBasicMaterial({ color: RED }));
+      const p = new THREE.Group(); p.add(paper, edges); p.userData.fly = true; g.add(p);
+      const trail = []; for (let i = 0; i < 18; i++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.04 - i * 0.0018, 8, 8), new THREE.MeshBasicMaterial({ color: i % 2 ? RED : 0xffb347, transparent: true, opacity: 1 - i / 18 })); d.userData.trail = i; g.add(d); }
+      return g;
+    },
     globe() {
       const g = new THREE.Group();
       g.add(new THREE.Mesh(new THREE.SphereGeometry(1.35, 48, 48), new THREE.MeshStandardMaterial({ color: 0x15151b, metalness: 0.5, roughness: 0.6 })));
@@ -231,6 +253,9 @@ function init(wrap) {
         if (o.userData.bar !== undefined) { o.scale.y = 0.3 + Math.abs(Math.sin(t * 1.5 + o.userData.bar * 0.7)) * 1.1; o.position.y = -1.15 + o.scale.y * 0.5; }
         if (o.userData.spin) o.rotation.z = t * 1.2;
         if (o.userData.float !== undefined) o.position.y += Math.sin(t * 1.6 + o.userData.float) * 0.004;
+        if (o.userData.swing) o.position.x = 1.5 + Math.sin(t * 2) * 0.08;
+        if (o.userData.fly) { o.position.set(Math.sin(t * 0.8) * 1.4, Math.sin(t * 1.6) * 0.4, Math.cos(t * 0.8) * 0.6); o.rotation.set(Math.sin(t * 1.6) * 0.25, Math.cos(t * 0.8) * 0.9 + Math.PI / 2 * 0, Math.sin(t * 0.8) * -0.5); }
+        if (o.userData.trail !== undefined) { const tt = t - o.userData.trail * 0.06; o.position.set(Math.sin(tt * 0.8) * 1.4, Math.sin(tt * 1.6) * 0.4, Math.cos(tt * 0.8) * 0.6); }
         if (o.userData.flame) o.scale.y = 0.8 + Math.sin(t * 20) * 0.2;
         if (o.userData.bob !== undefined) { o.position.y = Math.sin(t * 2 + o.userData.bob) * 0.35; o.rotation.x = o.rotation.y = t * 0.8 + o.userData.bob; }
         if (o.userData.orbit) o.position.set(Math.cos(t) * 2, Math.sin(t) * 0.7, Math.sin(t) * 1.8);
