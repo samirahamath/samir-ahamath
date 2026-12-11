@@ -162,6 +162,32 @@ function init(wrap) {
       }
       return g;
     },
+    dashboard() {
+      const g = new THREE.Group();
+      const glass = (w, h, op) => new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: 0x1a0d09, transparent: true, opacity: op, side: THREE.DoubleSide }));
+      const edge = (w, h) => new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(w, h)), new THREE.LineBasicMaterial({ color: RED }));
+      // main panel
+      const main = new THREE.Group(); main.add(glass(4.4, 2.6, 0.75), edge(4.4, 2.6)); g.add(main);
+      // bars
+      for (let i = 0; i < 7; i++) {
+        const b = new THREE.Mesh(new THREE.BoxGeometry(0.2, 1, 0.1), i % 2 ? red : new THREE.MeshStandardMaterial({ color: 0xffb347, emissive: 0xffb347, emissiveIntensity: 0.5 }));
+        b.position.set(-1.9 + i * 0.3, -0.9, 0.08); b.userData.bar = i; main.add(b);
+      }
+      // line graph
+      const pts = []; for (let i = 0; i <= 20; i++) pts.push(new THREE.Vector3(0.1 + i * 0.09, -0.7 + Math.sin(i * 0.6) * 0.3 + i * 0.035, 0.06));
+      const line = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, 0.02, 6), glow); main.add(line);
+      // donut
+      const donut = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.08, 12, 48, Math.PI * 1.4), red); donut.position.set(1.6, 0.75, 0.08); donut.userData.spin = 1; main.add(donut);
+      const donut2 = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.05, 12, 48), new THREE.MeshBasicMaterial({ color: 0x3a2018 })); donut2.position.copy(donut.position); main.add(donut2);
+      // floating side cards
+      [[-2.9, 0.7, 0.6, 1], [2.9, -0.5, 0.6, -1]].forEach(([x, y, z, d]) => {
+        const c = new THREE.Group(); c.add(glass(1.3, 0.8, 0.85), edge(1.3, 0.8));
+        const dot = new THREE.Mesh(new THREE.CircleGeometry(0.12, 24), glow); dot.position.set(-0.4, 0.12, 0.01); c.add(dot);
+        for (let k = 0; k < 2; k++) { const l = new THREE.Mesh(new THREE.PlaneGeometry(0.6 - k * 0.2, 0.06), new THREE.MeshBasicMaterial({ color: k ? 0x777777 : 0xffffff })); l.position.set(0.15 - k * 0.1, 0.15 - k * 0.22, 0.01); c.add(l); }
+        c.position.set(x, y, z); c.rotation.y = -d * 0.35; c.userData.float = x; g.add(c);
+      });
+      g.rotation.x = -0.15; return g;
+    },
     globe() {
       const g = new THREE.Group();
       g.add(new THREE.Mesh(new THREE.SphereGeometry(1.35, 48, 48), new THREE.MeshStandardMaterial({ color: 0x15151b, metalness: 0.5, roughness: 0.6 })));
@@ -202,6 +228,9 @@ function init(wrap) {
       current.position.y = Math.sin(t * 1.4) * 0.12 + (currentName === 'laptop' ? -0.6 : 0);
       current.traverse(o => {
         if (o.userData.blink !== undefined) o.visible = Math.sin(t * 4 + o.userData.blink) > -0.3;
+        if (o.userData.bar !== undefined) { o.scale.y = 0.3 + Math.abs(Math.sin(t * 1.5 + o.userData.bar * 0.7)) * 1.1; o.position.y = -1.15 + o.scale.y * 0.5; }
+        if (o.userData.spin) o.rotation.z = t * 1.2;
+        if (o.userData.float !== undefined) o.position.y += Math.sin(t * 1.6 + o.userData.float) * 0.004;
         if (o.userData.flame) o.scale.y = 0.8 + Math.sin(t * 20) * 0.2;
         if (o.userData.bob !== undefined) { o.position.y = Math.sin(t * 2 + o.userData.bob) * 0.35; o.rotation.x = o.rotation.y = t * 0.8 + o.userData.bob; }
         if (o.userData.orbit) o.position.set(Math.cos(t) * 2, Math.sin(t) * 0.7, Math.sin(t) * 1.8);
