@@ -1,10 +1,9 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-const wrap = document.getElementById('hero3d');
-if (wrap) init();
+document.querySelectorAll('.scene3d,#hero3d').forEach(init);
 
-function init() {
+function init(wrap) {
   const canvas = wrap.querySelector('canvas');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -15,6 +14,7 @@ function init() {
   const controls = new OrbitControls(camera, canvas);
   controls.enableZoom = false; controls.enablePan = false;
   controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 2.2;
+  if (wrap.dataset.cam) camera.position.z = +wrap.dataset.cam;
   controls.minPolarAngle = Math.PI * 0.3; controls.maxPolarAngle = Math.PI * 0.62;
 
   const RED = 0xff3c00;
@@ -86,6 +86,53 @@ function init() {
       const top = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, 0.04, 48), red); top.position.y = 1.18; g.add(top);
       return g;
     },
+    chip() {
+      const g = new THREE.Group();
+      const body = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.3, 2.2), dark); g.add(body);
+      const core = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.12, 1.1), red); core.position.y = 0.2; g.add(core);
+      for (let s = 0; s < 4; s++) for (let i = 0; i < 6; i++) {
+        const pin = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.06, 0.45), new THREE.MeshStandardMaterial({ color: 0xc9c9d1, metalness: 1, roughness: 0.25 }));
+        const o = -0.8 + i * 0.32;
+        if (s === 0) pin.position.set(o, -0.05, 1.3); if (s === 1) pin.position.set(o, -0.05, -1.3);
+        if (s === 2) { pin.rotation.y = Math.PI / 2; pin.position.set(1.3, -0.05, o); }
+        if (s === 3) { pin.rotation.y = Math.PI / 2; pin.position.set(-1.3, -0.05, o); }
+        g.add(pin);
+      }
+      g.rotation.x = 0.5; return g;
+    },
+    phone() {
+      const g = new THREE.Group();
+      const body = new THREE.Mesh(new THREE.BoxGeometry(1.5, 3, 0.16), dark); g.add(body);
+      const c = document.createElement('canvas'); c.width = 256; c.height = 512; const x = c.getContext('2d');
+      x.fillStyle = '#0d0d12'; x.fillRect(0, 0, 256, 512);
+      x.fillStyle = '#ff3c00'; x.fillRect(20, 40, 216, 60); x.fillStyle = '#fff'; x.font = 'bold 28px sans-serif'; x.fillText('Zamzy CRM', 40, 80);
+      for (let i = 0; i < 6; i++) { x.fillStyle = i % 2 ? '#1d1d26' : '#24242f'; x.fillRect(20, 120 + i * 58, 216, 48); x.fillStyle = '#25D366'; x.beginPath(); x.arc(48, 144 + i * 58, 12, 0, 7); x.fill(); x.fillStyle = '#bbb'; x.fillRect(72, 136 + i * 58, 130, 14); }
+      const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 2.8), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c) })); scr.position.z = 0.081; g.add(scr);
+      const cam = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.05, 20), red); cam.rotation.x = Math.PI / 2; cam.position.set(-0.45, 1.2, -0.1); g.add(cam);
+      return g;
+    },
+    rocket() {
+      const g = new THREE.Group();
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.6, 2.2, 32), new THREE.MeshStandardMaterial({ color: 0xe9e9ee, metalness: 0.4, roughness: 0.3 })); g.add(body);
+      const nose = new THREE.Mesh(new THREE.ConeGeometry(0.55, 1, 32), red); nose.position.y = 1.6; g.add(nose);
+      const win = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 20), new THREE.MeshStandardMaterial({ color: 0x15151b, metalness: 0.9, roughness: 0.1 })); win.position.set(0, 0.45, 0.5); g.add(win);
+      for (let i = 0; i < 3; i++) {
+        const f = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.8, 0.6), red); const a = i * Math.PI * 2 / 3;
+        f.position.set(Math.sin(a) * 0.6, -0.9, Math.cos(a) * 0.6); f.rotation.y = a; g.add(f);
+      }
+      const flame = new THREE.Mesh(new THREE.ConeGeometry(0.4, 1, 24), new THREE.MeshBasicMaterial({ color: 0xffb347, transparent: true, opacity: 0.85 }));
+      flame.rotation.x = Math.PI; flame.position.y = -1.6; flame.userData.flame = true; g.add(flame);
+      g.rotation.z = -0.35; return g;
+    },
+    stack() {
+      const g = new THREE.Group();
+      const cols = [0xff3c00, 0x1b1b22, 0xff7a45, 0x1b1b22, 0xff3c00];
+      for (let i = 0; i < 5; i++) {
+        const b = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, 0.9), new THREE.MeshStandardMaterial({ color: cols[i], metalness: 0.5, roughness: 0.3, emissive: i % 2 ? 0 : cols[i], emissiveIntensity: 0.25 }));
+        b.position.set(-2.4 + i * 1.2, 0, 0); b.userData.bob = i; g.add(b);
+      }
+      return g;
+    },
     globe() {
       const g = new THREE.Group();
       g.add(new THREE.Mesh(new THREE.SphereGeometry(1.35, 48, 48), new THREE.MeshStandardMaterial({ color: 0x15151b, metalness: 0.5, roughness: 0.6 })));
@@ -106,7 +153,7 @@ function init() {
     wrap.querySelectorAll('.h3d-btn').forEach(b => b.classList.toggle('active', b.dataset.m === name));
   }
   wrap.querySelectorAll('.h3d-btn').forEach(b => b.addEventListener('click', () => show(b.dataset.m)));
-  show('laptop');
+  show(wrap.dataset.start || wrap.querySelector('.h3d-btn')?.dataset.m || 'laptop');
 
   function resize() {
     const w = wrap.clientWidth, h = canvas.clientHeight || w;
@@ -126,6 +173,8 @@ function init() {
       current.position.y = Math.sin(t * 1.4) * 0.12 + (currentName === 'laptop' ? -0.6 : 0);
       current.traverse(o => {
         if (o.userData.blink !== undefined) o.visible = Math.sin(t * 4 + o.userData.blink) > -0.3;
+        if (o.userData.flame) o.scale.y = 0.8 + Math.sin(t * 20) * 0.2;
+        if (o.userData.bob !== undefined) { o.position.y = Math.sin(t * 2 + o.userData.bob) * 0.35; o.rotation.x = o.rotation.y = t * 0.8 + o.userData.bob; }
         if (o.userData.orbit) o.position.set(Math.cos(t) * 2, Math.sin(t) * 0.7, Math.sin(t) * 1.8);
       });
     }
