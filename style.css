@@ -1789,7 +1789,7 @@ footer {
     }
 }
 
-@media screen and (max-width:998px) {
+@media screen and (max-width:1150px) {
 
     #hamburger-button,
     .hamburger {
@@ -3718,3 +3718,47 @@ html{accent-color:#ff3c00}
 .light-mode .l0{background:#f1e6e1}
 .gh-legend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px;font-family:'Fira Code',monospace;font-size:1.2rem;color:gray}
 .gh-scale{display:flex;align-items:center;gap:4px}.gh-scale i{width:12px}
+
+/* ===== v19: responsive optimisation ===== */
+html,body{overflow-x:clip!important}
+.blob{display:none!important}
+.landing-page-container{height:auto!important;min-height:calc(100svh - 115px);padding:clamp(16px,3vh,40px) clamp(16px,3vw,48px)!important;box-sizing:border-box;max-width:1600px;margin:0 auto}
+.landing-page-container .text-content{height:auto!important;padding:0!important;width:auto!important;justify-content:center}
+#name,#work{font-size:clamp(3.6rem,min(5.8vw,9.5vh),9rem)!important}
+#hello-friend{font-size:clamp(2rem,min(2.6vw,4.4vh),3.6rem)!important;height:auto!important;margin-bottom:.4em}
+.text-content .info-para,.text-content p{max-width:620px}
+.hero3d{max-width:min(46vw,720px)!important}
+.hero3d canvas{max-height:min(72vh,680px)!important}
+section,.edu-section,.gh-section,.contact-section{box-sizing:border-box}
+.pc-grid{max-width:1300px;margin-left:auto;margin-right:auto}
+@media (min-width:1700px){
+  .text-content p{font-size:1.9rem!important}
+}
+@media (max-width:1100px){
+  .pc-grid{grid-template-columns:repeat(2,1fr)}
+  .fx-main{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .landing-page-container{flex-direction:column!important;min-height:0;padding-top:24px!important}
+  .landing-page-container .text-content{width:100%!important}
+  #name,#work{font-size:clamp(3.4rem,9vw,6rem)!important}
+  .hero3d{max-width:min(92vw,460px)!important;margin:10px auto 0}
+  .hero3d canvas{max-height:none!important}
+  .fx-main{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  #name,#work{font-size:clamp(3.2rem,11vw,4.6rem)!important}
+  #hello-friend{font-size:2.2rem!important}
+  .landing-page-container{padding:16px!important}
+  .stats-strip{gap:10px;padding:0 14px}
+  .stat{padding:16px 10px}
+  .stat span{font-size:1.15rem}
+  .mq span{font-size:1.7rem}
+  .pc-grid{grid-template-columns:1fr!important;padding:0 4px}
+  .pc-grid .pc{grid-column:span 1!important}
+  .info-dp-section{padding:0 16px}
+  .scene3d{max-width:300px!important}
+  .fx-title{font-size:2.6rem}
+  .fx-left .fx-term-body{font-size:1.25rem;padding:16px}
+  .exp-card-inner{padding:18px!important}
+}
