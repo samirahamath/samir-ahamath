@@ -9,7 +9,7 @@ function init(wrap) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-  camera.position.set(0, 1.2, 7.5);
+  camera.position.set(0, 1.1, 7);
 
   const controls = new OrbitControls(camera, canvas);
   controls.enableZoom = false; controls.enablePan = false;
@@ -34,13 +34,41 @@ function init(wrap) {
   ring2.rotation.x = Math.PI / 2; ring2.position.y = -1.7; scene.add(ring2);
 
   function codeTexture() {
-    const c = document.createElement('canvas'); c.width = 512; c.height = 320;
+    const W = 1024, H = 640, c = document.createElement('canvas'); c.width = W; c.height = H;
     const x = c.getContext('2d');
-    x.fillStyle = '#0d0d12'; x.fillRect(0, 0, 512, 320);
-    const lines = [['#ff3c00', 'const '], ['#fff', 'app = express();'], ['#ff7a45', 'app.get'], ['#ccc', "('/api', auth,"], ['#ffb347', '  async (req,res)=>'], ['#fff', '  res.json(data));'], ['#ff3c00', '<?php '], ['#ccc', 'echo $lead->name;'], ['#ffb347', 'git push origin'], ['#fff', 'npm run build']];
-    x.font = 'bold 26px monospace';
-    lines.forEach((l, i) => { x.fillStyle = l[0]; x.fillText(l[1], 24 + (i % 3) * 14, 40 + i * 28); });
-    return new THREE.CanvasTexture(c);
+    x.fillStyle = '#0f0f14'; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#17171f'; x.fillRect(0, 0, W, 54);
+    ['#ff5f57', '#febc2e', '#28c840'].forEach((col, i) => { x.fillStyle = col; x.beginPath(); x.arc(28 + i * 26, 27, 8, 0, 7); x.fill(); });
+    x.fillStyle = '#0f0f14'; x.fillRect(120, 12, 190, 42);
+    x.fillStyle = '#ff3c00'; x.fillRect(120, 12, 190, 3);
+    x.font = '500 22px Consolas, Menlo, monospace'; x.fillStyle = '#e8e8ee'; x.fillText('server.js', 160, 42);
+    x.fillStyle = '#6b6b78'; x.fillText('leads.php', 340, 42);
+    const K = '#ff3c00', F = '#ffb347', S = '#9ece6a', V = '#e8e8ee', C = '#5c5c6b', P = '#ff7a45';
+    const code = [
+      [[C, '// Zamzy — lead automation API']],
+      [[K, 'import '], [V, 'express '], [K, 'from '], [S, "'express'"], [V, ';']],
+      [[K, 'import '], [V, '{ sendWhatsApp } '], [K, 'from '], [S, "'./ai'"], [V, ';']],
+      [],
+      [[K, 'const '], [V, 'app = '], [F, 'express'], [V, '();']],
+      [],
+      [[V, 'app.'], [F, 'post'], [V, '('], [S, "'/api/leads'"], [V, ', '], [K, 'async '], [V, '(req, res) => {']],
+      [[K, '  const '], [V, 'lead = '], [K, 'await '], [V, 'Lead.'], [F, 'create'], [V, '(req.body);']],
+      [[K, '  await '], [F, 'sendWhatsApp'], [V, '(lead.phone, '], [P, 'brainPrompt'], [V, ');']],
+      [[V, '  res.'], [F, 'json'], [V, '({ ok: '], [K, 'true'], [V, ', id: lead.id });']],
+      [[V, '});']],
+      [],
+      [[V, 'app.'], [F, 'listen'], [V, '('], [P, '3000'], [V, ');  '], [C, '// 🚀 shipped']],
+    ];
+    x.font = '24px Consolas, Menlo, monospace';
+    code.forEach((line, i) => {
+      const y = 98 + i * 40;
+      x.fillStyle = '#3d3d4a'; x.textAlign = 'right'; x.fillText(String(i + 1), 52, y); x.textAlign = 'left';
+      let cx = 76; line.forEach(([col, t]) => { x.fillStyle = col; x.fillText(t, cx, y); cx += x.measureText(t).width; });
+    });
+    x.fillStyle = '#ff3c00'; x.fillRect(76 + 0, 98 + 12 * 40 + 14, 2, 0);
+    x.fillStyle = '#ff3c00'; x.fillRect(0, H - 30, W, 30);
+    x.fillStyle = '#fff'; x.font = '18px Consolas, monospace'; x.fillText('● main   Node.js   UTF-8   Ln 13, Col 24', 20, H - 9);
+    const t = new THREE.CanvasTexture(c); t.anisotropy = 8; t.colorSpace = THREE.SRGBColorSpace; return t;
   }
 
   const models = {
