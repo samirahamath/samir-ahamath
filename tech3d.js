@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 document.querySelectorAll('.scene3d,#hero3d').forEach(init);
@@ -210,3 +211,28 @@ function init(wrap) {
     controls.update(); renderer.render(scene, camera);
   })();
 }
+
+// ---- downloaded .glb models (Sketchfab) ----
+document.querySelectorAll('[data-glb]').forEach(wrap => {
+  const canvas = wrap.querySelector('canvas');
+  new GLTFLoader().load(wrap.dataset.glb, gltf => {
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    const scene = new THREE.Scene();
+    scene.add(new THREE.AmbientLight(0xffffff, 1.2));
+    const d = new THREE.DirectionalLight(0xffffff, 2); d.position.set(3, 4, 5); scene.add(d);
+    const m = gltf.scene;
+    const box = new THREE.Box3().setFromObject(m), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+    m.position.sub(c); const s = 4 / Math.max(size.x, size.y, size.z); const g = new THREE.Group(); g.add(m); g.scale.setScalar(s); scene.add(g);
+    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100); camera.position.set(0, 1.2, 6);
+    camera.lookAt(0, 0, 0);
+    const mixer = gltf.animations.length ? new THREE.AnimationMixer(m) : null;
+    if (mixer) gltf.animations.forEach(a => mixer.clipAction(a).play());
+    function resize() { const w = wrap.clientWidth, h = wrap.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+    addEventListener('resize', resize); resize();
+    let vis = true; new IntersectionObserver(e => vis = e[0].isIntersecting).observe(wrap);
+    const clock = new THREE.Clock();
+    (function loop() { requestAnimationFrame(loop); if (!vis) return; const dt = clock.getDelta(); if (mixer) mixer.update(dt); g.rotation.y += dt * (+wrap.dataset.spin || 0.15); renderer.render(scene, camera); })();
+    wrap.classList.add('glb-ready');
+  }, undefined, () => wrap.remove());
+});
