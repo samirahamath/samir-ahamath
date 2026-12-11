@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-document.querySelectorAll('.scene3d,#hero3d').forEach(init);
+document.querySelectorAll('.scene3d').forEach(init);
 
 function init(wrap) {
   const canvas = wrap.querySelector('canvas');
